@@ -1,5 +1,32 @@
 Learn about API features, enhancements, fixes, breaking changes, deprecations, and documentation changes.
 
+## 28 November 2022
+### Features
+
+- If you already have a departure movement ID, you can now use the [Inject a fake NCTS Phase 5 departure message](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/common-transit-convention-traders-test-support/2.0#Inject%20a%20fake%20NCTS%20Phase%205%20departure%20message) endpoint to inject:
+
+  - an ‘Amendment Acceptance’ E_AMD_ACC (IE004) message to simulate receipt of a message from the customs office of departure to the holder of the transit procedure notifying the holder that a ‘Declaration Amendment’ E_DEC_AMD (IE013) message has passed validation
+  - an ‘Invalidation Decision’ E_INV_DEC (IE009) message to simulate receipt of a message from the customs office of departure to the holder of the transit procedure notifying the holder about one of the following:
+    - a ‘Declaration Invalidation Request’ E_DEC_INV (IE014) message (sent before release for transit) has been successful
+    - a declaration has been cancelled after a ‘Release for Transit’ E_REL_TRA (IE029) message was sent to the holder
+  - a ‘Release for Transit’ E_REL_TRA (IE029) message to simulate receipt of a message from the customs office of departure to the holder of the transit procedure notifying the holder that a movement has been released for transit - this message can be sent by the office after any of the following messages:
+    - MRN Allocated’ E_MRN_ALL (IE028)
+    - ‘Amendment Acceptance’ E_AMD_ACC (IE004)
+    - ‘Control Decision Notification’ E_CTR_DEC (IE060)
+  - a ‘Recovery Notification’ E_REC_NOT (IE035) message to simulate receipt of a message from the customs office of departure to the holder of the transit procedure to notify the holder that (whichever is applicable):
+    - major discrepancies reported in a ‘Discrepancies’ E_DIS_SND (IE019) message have not been resolved
+    - the recovery process has started for non-arrival of goods - the message is sent between a ‘Release for Transit’ E_REL_TRA (IE029) message and a ‘Write-off Notification’ E_WRT_NOT (IE045) message
+    - the recovery process has started because of incidents during the journey of the transit movement - the message is sent between a ‘Forwarded Incident Notification To ED’ E_INC_NOT (IE182) message and a ‘Write-off Notification’ E_WRT_NOT (IE045) message
+  - a ‘No Release for Transit’ E_REL_NOT (IE051) message to simulate receipt of a message from the customs office of departure to the holder of the transit procedure to notify the holder that a movement cannot be released for transit - the message is sent after any of the following messages:
+    - ‘Guarantee Not Valid’ E_GUA_INV (IE055) is sent but a Declaration Amendment’ E_DEC_AMD (IE013) is not in reply within the allowed time period -  if the result of the guarantee check is not successful
+    - ‘MRN Allocated’ E_MRN_ALL (IE028) but the transit declaration subsequently fails a risk assessment
+    - ‘Control Decision Notification’ E_CTR_DEC (IE060) - if the control results of a movement are unsatisfactory
+  - a ‘Guarantee Not Valid’ E_GUA_INV (IE055) message to simulate receipt of a message from the customs office of departure to the holder of the transit procedure to notify the holder that the declared guarantee of a movement is invalid
+  - a ‘Rejection From Office Of Departure’ E_DEP_REJ (IE056) message to simulate receipt of a message from the customs office of departure to the holder of the transit procedure confirming that a ‘Declaration Data’ E_DEC_DAT (IE015) message has failed validation
+  - a ‘Control Decision Notification’ E_CTR_DEC (IE060) message to simulate receipt of a message from the customs office of departure to the holder of the transit procedure notifying the holder about upcoming control activities - this message is sent in response to the ‘MRN Allocated’ E_MRN_ALL (IE028) message
+
+
+
 ## 15 November 2022
 ### Features
 
