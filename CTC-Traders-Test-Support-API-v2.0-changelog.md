@@ -1,5 +1,15 @@
 Learn about API features, enhancements, fixes, breaking changes, deprecations, and documentation changes.
 
+## 19 January 2023
+### Features
+
+- If you already have an arrival ID, you can use the [Inject a fake NCTS Phase 5 arrival message](https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/common-transit-convention-traders-test-support/2.0#Inject%20a%20fake%20NCTS%20Phase%205%20arrival%20message) endpoint to inject the following:
+  - a ‘Discrepancies’ E_DIS_SND (IE019) message to simulate receipt of a message from the customs office of departure to the holder of the transit procedure at departure notifying the trader that major discrepancies have been reported in destination control results
+  - a Write-Off Notification E_WRT_NOT (IE045) message to simulate receipt of a message from the customs office of departure to the holder of the transit procedure at departure - this message is sent in response to one of the following messages:
+    - a ‘Goods Release Notification’ E_GDS_REL (IE025) message sent by the customs office of destination to the trader at destination confirming that a transit procedure has ended successfully
+    - a ‘Recovery Notification’ E_REC_NOT (IE035) message sent by the competent authority of recovery at departure if the goods in a transit movement have not arrived within seven months of the arrival date or if the goods have been placed in recovery because of major discrepancies
+  - a ‘Forwarded Incident Notification To ED’ E_INC_NOT (IE182) message to simulate receipt of a message from the customs office of departure to the holder of the transit procedure that provides information about incidents during the journey of a transit movement that require investigation by a customs officer to establish suspicion of fraud or some other irregularity and thus determine whether to recommend recovery
+
 ## 28 November 2022
 ### Features
 
