@@ -1,5 +1,12 @@
 Learn about API features, enhancements, fixes, breaking changes, deprecations, and documentation changes.
 
+## 18 October 2023
+### Announcement
+
+- **CTC Traders Test Support API v2.0 has been withdrawn:**
+    - please use NCTS5 Trader Test to test your software
+    - for more information, see [CTC Traders API phase 5 testing guide](https://developer.service.hmrc.gov.uk/guides/ctc-traders-phase5-testing-guide/#trader-test)
+
 ## 19 January 2023
 ### Features
 
